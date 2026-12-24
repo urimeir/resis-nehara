@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הינבוט הנדיב | רסיס נהרה מבית אורי מאיר</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Assistant', 'Heebo', sans-serif; }
+    </style>
+</head>
+<body class="bg-sky-50 text-slate-800 antialiased relative overflow-x-hidden min-h-screen flex flex-col">
+
+    <!-- תמונת רקע קבועה -->
+    <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+        <img src="science-bg.jpg" alt="רקע רסיס נהרה" onerror="this.style.display='none'" class="w-full h-full object-cover object-center">
+        <div class="absolute inset-0 bg-gradient-to-b from-sky-900/20 via-sky-50/15 to-white/30"></div>
+    </div>
+
+    <!-- תפריט ניווט עליון -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-sky-200/70 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="לוגו רסיס נהרה-01 (2).jpg" alt="לוגו רסיס נהרה" onerror="this.src='https://placehold.co/100x100/e0f2fe/0369a1?text=רסיס+נהרה'" class="h-12 w-auto object-contain bg-white p-1 rounded-xl shadow-sm">
+                <div class="leading-tight">
+                    <span class="block text-lg font-extrabold text-sky-900">רסיס נהרה</span>
+                    <span class="block text-xs text-sky-600 font-semibold">מבית אורי מאיר</span>
+                </div>
+            </a>
+            <a href="index.html#books" class="bg-sky-50 hover:bg-sky-100 text-sky-900 px-4 py-2 rounded-full text-sm font-bold transition shadow-sm border border-sky-200/60">
+                ← חזרה לכל הספרים
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-10 sm:py-14 flex-grow w-full">
+        <article class="bg-white/92 backdrop-blur-md rounded-3xl shadow-2xl border border-white/70 overflow-hidden p-6 sm:p-10 md:p-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
+                <!-- כריכת הספר -->
+                <div class="md:col-span-5 lg:col-span-4">
+                    <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-100 bg-slate-100">
+                        <img src="yanbut-cover.jpeg" alt="כריכת הינבוט הנדיב" onerror="this.src='https://placehold.co/400x533/e0f2fe/0369a1?text=הינבוט+הנדיב'" class="w-full h-auto object-cover">
+                    </div>
+                    <div class="mt-6 space-y-3">
+                        <a href="https://bookpod.co.il/book/%D7%94%D7%99%D7%A0%D7%91%D7%95%D7%98-%D7%94%D7%A0%D7%93%D7%99%D7%91-17755" target="_blank" class="block w-full text-center bg-sky-600 hover:bg-sky-700 text-white font-bold py-3.5 rounded-xl text-base transition shadow-lg shadow-sky-200">
+                            לרכישה בבוקפוד
+                        </a>
+                        <a href="index.html#newsletter" class="block w-full text-center bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold py-3 rounded-xl text-sm transition">
+                            הצטרפות לרשימת התפוצה
+                        </a>
+                    </div>
+                </div>
+
+                <!-- פרטי הספר ותקציר מלא -->
+                <div class="md:col-span-7 lg:col-span-8">
+                    <span class="inline-block bg-sky-100 text-sky-800 text-xs font-bold px-3.5 py-1 rounded-full mb-3">ספרות ילדים</span>
+                    <h1 class="text-4xl sm:text-5xl font-black text-sky-950 mb-2">הינבוט הנדיב</h1>
+                    <p class="text-lg sm:text-xl text-slate-600 font-semibold mb-6">מאת: אורי מאיר</p>
+
+                    <div class="border-t border-slate-200/80 pt-6 text-slate-700 text-base sm:text-lg leading-relaxed space-y-5">
+                        <blockquote class="border-r-4 border-sky-400 pr-4 italic text-slate-600 bg-sky-50/70 py-3 pl-4 rounded-l-xl">
+                            אבא אמר שהינבוט הוא מין פולש.<br>
+                            אמא אמרה שהשרף של הינבוט נושר על המכוניות בחנייה, וקשה מאוד לנקות אותו.<br>
+                            אבל הילד חושב אחרת מן ההורים שלו.
+                        </blockquote>
+
+                        <p class="font-semibold text-slate-800">
+                            סיפור מרגש על ידידות בין עץ וילד בגינה הקהילתית של מדרשת בן גוריון.
+                        </p>
+
+                        <div class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-5 mt-6">
+                            <h2 class="text-lg font-extrabold text-sky-950 mb-2">על המחבר</h2>
+                            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                                אורי מאיר נולד בחיפה בשנת 1970. הוא מלמד מחוננים ומצטיינים בכרמיאל ובשלומי. קובץ הסיפורים שלו "כתר מלכות" והספר "תמונות באר שבעיות" בעריכתו ראו גם הם אור בהוצאת "רסיס נהרה". הוא נשוי ליעל, ואב לארבעה ילדים.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer class="bg-white/80 backdrop-blur-md border-t border-sky-200/60 py-6 text-center text-sm text-slate-600 mt-10">
+        <p>© 2026 רסיס נהרה מבית אורי מאיר. כל הזכויות שמורות.</p>
+    </footer>
+</body>
+</html>

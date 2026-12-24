@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>רסיס נהרה מבית אורי מאיר - הוצאת ספרים</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Assistant', 'Heebo', sans-serif;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.active {
+            display: flex;
+        }
+        /* אנימציות חיות לרקע המצויר */
+        @keyframes driftSlow {
+            0% { transform: translateX(0px); }
+            50% { transform: translateX(28px); }
+            100% { transform: translateX(0px); }
+        }
+        @keyframes driftAlt {
+            0% { transform: translateX(0px); }
+            50% { transform: translateX(-24px); }
+            100% { transform: translateX(0px); }
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.35; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        @keyframes sunPulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.06); opacity: 1; }
+        }
+        @keyframes rippleFlow {
+            0% { stroke-dashoffset: 0; opacity: 0.4; }
+            50% { opacity: 0.9; }
+            100% { stroke-dashoffset: -40; opacity: 0.4; }
+        }
+        .cloud-1 { animation: driftSlow 18s ease-in-out infinite; }
+        .cloud-2 { animation: driftAlt 22s ease-in-out infinite; }
+        .cloud-3 { animation: driftSlow 26s ease-in-out infinite; }
+        .sparkle { animation: twinkle 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+        .sparkle-delay { animation-delay: 1.5s; }
+        .sparkle-delay-2 { animation-delay: 2.7s; }
+        .sun-group { animation: sunPulse 7s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+        .river-ripple { stroke-dasharray: 24 16; animation: rippleFlow 5s linear infinite; }
+    </style>
+</head>
+<body class="bg-sky-50 text-slate-800 antialiased relative overflow-x-hidden">
+
+    <!-- תמונת רקע קבועה (science-bg.jpg) עם שכבת ריכוך עדינה לקריאות -->
+    <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+        <img src="science-bg.jpg" alt="רקע רסיס נהרה"
+             onerror="this.style.display='none'"
+             class="w-full h-full object-cover object-center">
+        <!-- שכבת ריכוך עדינה כדי שכל הטקסטים יישארו חדים וקריאים -->
+        <div class="absolute inset-0 bg-gradient-to-b from-sky-900/20 via-sky-50/15 to-white/30"></div>
+    </div>
+
+    <!-- תפריט ניווט עליון -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-sky-200/70 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <img src="לוגו רסיס נהרה-01 (2).jpg" alt="לוגו רסיס נהרה" onerror="this.src='https://placehold.co/100x100/e0f2fe/0369a1?text=רסיס+נהרה'" class="h-12 sm:h-14 w-auto object-contain bg-white p-1 rounded-xl shadow-sm">
+                <div class="leading-tight">
+                    <span class="block text-lg sm:text-xl font-extrabold text-sky-900">רסיס נהרה</span>
+                    <span class="block text-xs text-sky-600 font-semibold">מבית אורי מאיר</span>
+                </div>
+            </div>
+            <nav class="hidden md:flex items-center gap-6 font-bold text-slate-700">
+                <a href="#books" class="hover:text-sky-600 transition">הספרים שלנו</a>
+                <a href="#projects" class="hover:text-sky-600 transition">פרויקטים ופעילויות</a>
+                <a href="#newsletter" class="bg-sky-600 hover:bg-sky-700 text-white px-5 py-2 rounded-full text-sm font-bold transition shadow-md shadow-sky-200">הצטרפו לרשימת התפוצה</a>
+            </nav>
+            <a href="#newsletter" class="md:hidden bg-sky-600 text-white px-3.5 py-1.5 rounded-full text-xs font-bold shadow-sm">עדכונים</a>
+        </div>
+    </header>
+
+    <main class="pb-16">
+        <!-- אזור פתיחה (Hero) -->
+        <section class="max-w-4xl mx-auto px-4 pt-12 pb-10 text-center">
+            <div class="bg-white/80 backdrop-blur-md rounded-3xl p-8 sm:p-12 shadow-xl border border-white/60 inline-block w-full">
+                <span class="inline-block bg-sky-100 text-sky-800 text-sm font-bold px-4 py-1.5 rounded-full mb-4">ברוכים הבאים לרסיס נהרה</span>
+                <h1 class="text-4xl sm:text-5xl font-black text-sky-950 mb-4 leading-tight">סיפורים, ספרים ויצירה לכל הגילים</h1>
+                <p class="text-lg sm:text-xl text-slate-700 max-w-2xl mx-auto mb-8 font-medium leading-relaxed">
+                    ספרות מקור, תרגומים ייחודיים, ספרי ילדים ופרויקטים חינוכיים ותרבותיים שמחברים בין דמיון, ידע ואמונה באדם.
+                </p>
+                <div class="flex flex-wrap gap-4 justify-center">
+                    <a href="#books" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-8 py-3.5 rounded-full shadow-lg shadow-sky-200 transition transform hover:-translate-y-0.5">
+                        לעיון בספרים
+                    </a>
+                    <a href="#newsletter" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-8 py-3.5 rounded-full shadow-lg shadow-amber-200 transition transform hover:-translate-y-0.5">
+                        הצטרפות לרשימת התפוצה
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- מדור הספרים -->
+        <section id="books" class="max-w-6xl mx-auto px-4 py-12">
+            <div class="text-center mb-10">
+                <div class="inline-block bg-white/75 backdrop-blur-sm px-6 py-2 rounded-full shadow-sm border border-white/60">
+                    <h2 class="text-3xl font-extrabold text-sky-950">הספרים שלנו</h2>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <!-- ספר 1: רוז'ה -->
+                <div class="bg-white/90 backdrop-blur-md rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col border border-white/70">
+                    <div class="aspect-[3/4] bg-slate-100 relative overflow-hidden group">
+                        <img src="rozha-cover.jpg" alt="כריכת רוז'ה" onerror="this.src='https://placehold.co/300x400/e0f2fe/0369a1?text=רוז%27ה'" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <span class="text-xs font-bold text-sky-600 mb-1">פרוזה וזיכרון</span>
+                        <h3 class="text-xl font-bold text-slate-900 mb-1">רוז'ה</h3>
+                        <p class="text-sm text-slate-500 mb-3 font-medium">רחל כורזים</p>
+                        <p class="text-sm text-slate-600 line-clamp-3 mb-4 leading-relaxed">
+                            "בעודי אוחזת בתמונת אבי עם אשתו הראשונה ואחי הגדול, חשבתי על תמונה אחרת שהייתה בידי כל השנים... התמונה נגזרה." מסע מרגש של אישה היוצאת לגלות את הפרק החסר בחייה.
+                        </p>
+                        <div class="mt-auto space-y-2">
+                            <a href="rozha.html" class="block w-full text-center bg-sky-50 hover:bg-sky-100 text-sky-900 font-bold py-2 rounded-lg text-sm transition">
+                                לעמוד הספר
+                            </a>
+                            <a href="https://bookpod.co.il/book/%D7%A8%D7%95%D7%96%D7%94-34969" target="_blank" class="block w-full text-center bg-sky-600 hover:bg-sky-700 text-white font-bold py-2 rounded-lg text-sm transition shadow-sm">
+                                לרכישה בבוקפוד
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ספר 2: אלים קטנים -->
+                <div class="bg-white/90 backdrop-blur-md rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col border border-white/70">
+                    <div class="aspect-[3/4] bg-slate-100 relative overflow-hidden group">
+                        <img src="front.jpg" alt="כריכת אלים קטנים" onerror="this.src='https://placehold.co/300x400/e0f2fe/0369a1?text=אלים+קטנים'" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <span class="text-xs font-bold text-sky-600 mb-1">תרגום ופנטזיה</span>
+                        <h3 class="text-xl font-bold text-slate-900 mb-1">אלים קטנים</h3>
+                        <p class="text-sm text-slate-500 mb-3 font-medium">טרי פראצ'ט | תרגום: אורי מאיר</p>
+                        <p class="text-sm text-slate-600 line-clamp-3 mb-4 leading-relaxed">
+                            "פססט!" ברד'ה היסס. מישהו בהחלט דיבר אליו מתוך האוויר... סאטירה חכמה ומצחיקה עד דמעות על אמונה, כוח ומה שקורה כשהאלים תלויים במאמינים שלהם.
+                        </p>
+                        <div class="mt-auto space-y-2">
+                            <a href="small-gods.html" class="block w-full text-center bg-sky-50 hover:bg-sky-100 text-sky-900 font-bold py-2 rounded-lg text-sm transition">
+                                לעמוד הספר
+                            </a>
+                            <a href="https://bookpod.co.il/book/%D7%90%D7%9C%D7%99%D7%9D-%D7%A7%D7%98%D7%A0%D7%99%D7%9D-10774" target="_blank" class="block w-full text-center bg-sky-600 hover:bg-sky-700 text-white font-bold py-2 rounded-lg text-sm transition shadow-sm">
+                                לרכישה בבוקפוד
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ספר 3: הינבוט הנדיב -->
+                <div class="bg-white/90 backdrop-blur-md rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col border border-white/70">
+                    <div class="aspect-[3/4] bg-slate-100 relative overflow-hidden group">
+                        <img src="yanbut-cover.jpeg" alt="כריכת הינבוט הנדיב" onerror="this.src='https://placehold.co/300x400/e0f2fe/0369a1?text=הינבוט+הנדיב'" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <span class="text-xs font-bold text-sky-600 mb-1">ספרות ילדים</span>
+                        <h3 class="text-xl font-bold text-slate-900 mb-1">הינבוט הנדיב</h3>
+                        <p class="text-sm text-slate-500 mb-3 font-medium">אורי מאיר</p>
+                        <p class="text-sm text-slate-600 line-clamp-3 mb-4 leading-relaxed">
+                            "אבא אמר שהינבוט הוא מין פולש. אמא אמרה שהשרף של הינבוט נושר על המכוניות... אבל הילד חושב אחרת מן ההורים שלו." סיפור מרגש על ידידות בין עץ וילד.
+                        </p>
+                        <div class="mt-auto space-y-2">
+                            <a href="yanbut.html" class="block w-full text-center bg-sky-50 hover:bg-sky-100 text-sky-900 font-bold py-2 rounded-lg text-sm transition">
+                                לעמוד הספר
+                            </a>
+                            <a href="https://bookpod.co.il/book/%D7%94%D7%99%D7%A0%D7%91%D7%95%D7%98-%D7%94%D7%A0%D7%93%D7%99%D7%91-17755" target="_blank" class="block w-full text-center bg-sky-600 hover:bg-sky-700 text-white font-bold py-2 rounded-lg text-sm transition shadow-sm">
+                                לרכישה בבוקפוד
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ספר 4: חידת אבן השתייה -->
+                <div class="bg-white/90 backdrop-blur-md rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col border border-white/70">
+                    <div class="aspect-[3/4] bg-slate-100 relative overflow-hidden group">
+                        <img src="even-hashtiya-cover.jpg" alt="כריכת חידת אבן השתייה" onerror="this.src='https://placehold.co/300x400/e0f2fe/0369a1?text=חידת+אבן+השתייה'" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <span class="text-xs font-bold text-sky-600 mb-1">הרפתקה ומתח</span>
+                        <h3 class="text-xl font-bold text-slate-900 mb-1">חידת אבן השתייה</h3>
+                        <p class="text-sm text-slate-500 mb-3 font-medium">אורי מאיר</p>
+                        <p class="text-sm text-slate-600 line-clamp-3 mb-4 leading-relaxed">
+                            "אתה חש את זה? את הכוח?" שאל הטיפוס האפל... מפגש גורלי וסוער המוביל לחקירה עוצרת נשימה אל מעבה האדמה, אל דילמות היסטוריות ואישיות כאחד.
+                        </p>
+                        <div class="mt-auto space-y-2">
+                            <a href="even-hashtiya.html" class="block w-full text-center bg-sky-50 hover:bg-sky-100 text-sky-900 font-bold py-2 rounded-lg text-sm transition">
+                                לעמוד הספר
+                            </a>
+                            <a href="https://bookpod.co.il/book/%D7%97%D7%99%D7%93%D7%AA-%D7%90%D7%91%D7%9F-%D7%94%D7%A9%D7%AA%D7%99%D7%99%D7%94-17687" target="_blank" class="block w-full text-center bg-sky-600 hover:bg-sky-700 text-white font-bold py-2 rounded-lg text-sm transition shadow-sm">
+                                לרכישה בבוקפוד
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- מדור פרויקטים נוספים -->
+        <section id="projects" class="max-w-6xl mx-auto px-4 py-12">
+            <div class="text-center mb-10">
+                <div class="inline-block bg-white/75 backdrop-blur-sm px-6 py-3 rounded-2xl shadow-sm border border-white/60">
+                    <h2 class="text-3xl font-extrabold text-sky-950 mb-1">פרויקטים ופעילויות</h2>
+                    <p class="text-slate-700 text-sm sm:text-base">מעבר לעולם הספרות, אנו יוצרים ומפעילים פרויקטים חינוכיים ותרבותיים</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white/90 backdrop-blur-md p-6 rounded-2xl shadow-lg border border-white/70 hover:shadow-xl transition transform hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center text-sky-600 mb-4 text-2xl font-bold">💡</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">סדנאות כתיבה ותרגום</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        סדנאות חווייתיות לפיתוח כתיבה יוצרת, תרגום פרוזה, וניתוח טקסטים ספרותיים למבוגרים, נוער ותלמידים מחוננים.
+                    </p>
+                </div>
+                <div class="bg-white/90 backdrop-blur-md p-6 rounded-2xl shadow-lg border border-white/70 hover:shadow-xl transition transform hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center text-amber-600 mb-4 text-2xl font-bold">🚀</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">חינוך פדגוגי חדשני</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        פיתוח מערכי שיעור, משחקי חשיבה, ופדגוגיה חווייתית המשלבת מדע, ספרות, חקר חלל ופיתוח חשיבה מסדר גבוה.
+                    </p>
+                </div>
+                <div class="bg-white/90 backdrop-blur-md p-6 rounded-2xl shadow-lg border border-white/70 hover:shadow-xl transition transform hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 mb-4 text-2xl font-bold">🎭</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">מפגשי תרבות והרצאות</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        מפגשי סופר, הרצאות על עולם הדיסק של טרי פראצ'ט, על ספרות פנטזיה, היסטוריה יהודית ומשחקי תפקידים.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- מדור הרשמה לרשימת תפוצה -->
+        <section id="newsletter" class="max-w-3xl mx-auto px-4 py-12">
+            <div class="bg-white/92 backdrop-blur-md rounded-3xl p-8 sm:p-10 shadow-xl border border-white/70 text-center relative overflow-hidden">
+                <div class="w-14 h-14 bg-sky-100 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">✉️</div>
+                <h2 class="text-2xl sm:text-3xl font-black text-sky-950 mb-3">הצטרפו לרשימת התפוצה של רסיס נהרה</h2>
+                <p class="text-slate-600 max-w-md mx-auto mb-6 text-sm sm:text-base leading-relaxed">
+                    קבלו עדכונים על ספרים חדשים, תרגומים בלעדיים, אירועים, מפגשי כתיבה והטבות מיוחדות ישירות לתיבת המייל.
+                </p>
+
+                <form id="newsletter-form" action="https://formspree.io/f/xnpvolld" method="POST" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3">
+                    <input type="email" name="email" placeholder="כתובת האימייל שלך" required
+                        class="flex-grow px-5 py-3.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500 text-slate-800 text-right font-medium bg-white">
+                    <button type="submit" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-6 py-3.5 rounded-xl transition shadow-md shadow-sky-200 shrink-0">
+                        הרשמה לעדכונים
+                    </button>
+                </form>
+                <p id="newsletter-status" class="text-sm font-semibold mt-4 hidden"></p>
+                <p class="text-xs text-slate-400 mt-3">אנו שומרים על פרטיותך ולא נשלח דואר זבל לעולם.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- כותרת תחתונה -->
+    <footer class="bg-white/80 backdrop-blur-md border-t border-sky-200/60 py-6 text-center text-sm text-slate-600">
+        <p>© 2026 רסיס נהרה מבית אורי מאיר. כל הזכויות שמורות.</p>
+    </footer>
+
+    <!-- חלוניות מודאל (קרא עוד) -->
+
+    <!-- מודאל רוז'ה -->
+    <div id="modal-rozha" class="modal" onclick="closeModal('modal-rozha')">
+        <div class="bg-white rounded-2xl max-w-2xl w-full mx-4 max-h-[85vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl" onclick="event.stopPropagation()">
+            <button onclick="closeModal('modal-rozha')" class="absolute top-4 left-4 text-slate-400 hover:text-slate-600 text-2xl font-bold">&times;</button>
+            <div class="flex flex-col sm:flex-row gap-6 mb-6">
+                <img src="rozha-cover.jpg" alt="כריכת רוז'ה" onerror="this.src='https://placehold.co/150x200/e0f2fe/0369a1?text=רוז%27ה'" class="w-32 h-auto object-cover rounded-lg shadow-md mx-auto sm:mx-0">
+                <div>
+                    <span class="text-xs font-bold text-sky-600 uppercase">פרוזה וזיכרון</span>
+                    <h3 class="text-2xl font-black text-slate-900 mt-1 mb-1">רוז'ה</h3>
+                    <p class="text-slate-600 font-bold mb-3">מאת: רחל כורזים</p>
+                    <a href="https://bookpod.co.il/book/%D7%A8%D7%95%D7%96%D7%94-34969" target="_blank" class="inline-block bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-2 rounded-lg text-sm transition">
+                        לרכישה בבוקפוד
+                    </a>
+                </div>
+            </div>
+            <hr class="border-slate-100 my-4">
+            <div class="text-slate-700 text-sm sm:text-base leading-relaxed space-y-4 whitespace-pre-line">
+"בעודי אוחזת בתמונת אבי עם אשתו הראשונה ואחי הגדול, חשבתי על תמונה אחרת שהייתה בידי כל השנים.
+תמונה קטנה בשחור לבן של אימא ושלי על דשא בגינה ליד הבית בחולון. [...]
+אינני יודעת מתי שמתי לב לראשונה שבצד שמאל של התמונה הזו חסרים השוליים.
+התמונה נגזרה."
+
+עד גיל 64 לא ידעה רחל את שמה של סבתה, אמו של אביה: רוז'ה-רוחל. היא לא ידעה שעל שמה היא קרויה. והיא גם לא הכירה את כל תולדות האגף הזה במשפחה.
+
+בעקבות הגילוי היא יוצאת להתחקות אחר סיפורן של שתי משפחות יהודיות למרגלות הרי הקרפטים בהונגריה של שלהי המאה ה-19 והמחצית הראשונה של ה-20 – אלו הן משפחות סבה וסבתה מצד אביה. הסיפור המרכזי נמצא בדיאלוג מתמיד של המחברת עם סבתה רוז'ה, שאת סיפורה עליה לטוות בעצמה מתוך עדויות, תעודות, וגם השלמות מן הדמיון והדיאלוג הפנימי שמקיימת המחברת עם עצמה. מתוך כך נפרשות תובנות עכשוויות על דילמות מן העבר שעיצבו את מי שאנחנו היום. האם גם אנו חיים בשלווה למרגלות הר געש שכמותם איננו יודעים על קיומו?
+
+רוז'ה הוא מסע של אישה שיוצאת לגלות את הפרק החסר, הסיפור שלא נמסר, החלק שנגזר מן התמונה.
+            </div>
+        </div>
+    </div>
+
+    <!-- מודאל אלים קטנים -->
+    <div id="modal-smallgods" class="modal" onclick="closeModal('modal-smallgods')">
+        <div class="bg-white rounded-2xl max-w-2xl w-full mx-4 max-h-[85vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl" onclick="event.stopPropagation()">
+            <button onclick="closeModal('modal-smallgods')" class="absolute top-4 left-4 text-slate-400 hover:text-slate-600 text-2xl font-bold">&times;</button>
+            <div class="flex flex-col sm:flex-row gap-6 mb-6">
+                <img src="front.jpg" alt="כריכת אלים קטנים" onerror="this.src='https://placehold.co/150x200/e0f2fe/0369a1?text=אלים+קטנים'" class="w-32 h-auto object-cover rounded-lg shadow-md mx-auto sm:mx-0">
+                <div>
+                    <span class="text-xs font-bold text-sky-600 uppercase">תרגום ופנטזיה</span>
+                    <h3 class="text-2xl font-black text-slate-900 mt-1 mb-1">אלים קטנים</h3>
+                    <p class="text-slate-600 font-bold mb-3">מאת: טרי פראצ'ט | תרגום: אורי מאיר</p>
+                    <a href="https://bookpod.co.il/book/%D7%90%D7%9C%D7%99%D7%9D-%D7%A7%D7%98%D7%A0%D7%99%D7%9D-10774" target="_blank" class="inline-block bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-2 rounded-lg text-sm transition">
+                        לרכישה בבוקפוד
+                    </a>
+                </div>
+            </div>
+            <hr class="border-slate-100 my-4">
+            <div class="text-slate-700 text-sm sm:text-base leading-relaxed space-y-4 whitespace-pre-line">
+ויהי בימים ההם וידבר האל הגדול אום אל בְּרָדַ'ה אשר בחר:
+"פססט!"
+ברד'ה היסס. מישהו בהחלט דיבר אליו מתוך האוויר. אולי היה זה שד.
+
+זה לא היה שד. זה היה האל הגדול אום. הייתה רק בעיה אחת: הפעם הוא התגלגל לעולם בדמות של צב די קטן. אומניה היא המדינה היחידה בעולם הדיסק שמאמינה באל אחד. יש לה כנסייה אדירה, קוויזיציה חזקה ואלפי מאמינים אדוקים. אבל למרות כל זאת – ואולי דווקא משום כך – נשאר לאום רק מאמין אמיתי אחד: ברד'ה, נער תמים שמוצא את עצמו לפתע בלב דרמה מסוכנת שמעולם לא ביקש לעצמו, תחת עינו הפקוחה של וורביס, ראש הקוויזיציה.
+
+אלים קטנים מאת טרי פראצ'ט, סאטירה חכמה ומצחיקה עד דמעות על אמונה, כוח ומה שקורה כשהאלים תלויים במאמינים שלהם. אנו גאים להגיש אותו לראשונה בתרגום לעברית.
+
+הצב נוע ינוע.
+            </div>
+        </div>
+    </div>
+
+    <!-- מודאל הינבוט הנדיב -->
+    <div id="modal-yanbut" class="modal" onclick="closeModal('modal-yanbut')">
+        <div class="bg-white rounded-2xl max-w-2xl w-full mx-4 max-h-[85vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl" onclick="event.stopPropagation()">
+            <button onclick="closeModal('modal-yanbut')" class="absolute top-4 left-4 text-slate-400 hover:text-slate-600 text-2xl font-bold">&times;</button>
+            <div class="flex flex-col sm:flex-row gap-6 mb-6">
+                <img src="yanbut-cover.jpeg" alt="כריכת הינבוט הנדיב" onerror="this.src='https://placehold.co/150x200/e0f2fe/0369a1?text=הינבוט+הנדיב'" class="w-32 h-auto object-cover rounded-lg shadow-md mx-auto sm:mx-0">
+                <div>
+                    <span class="text-xs font-bold text-sky-600 uppercase">ספרות ילדים</span>
+                    <h3 class="text-2xl font-black text-slate-900 mt-1 mb-1">הינבוט הנדיב</h3>
+                    <p class="text-slate-600 font-bold mb-3">מאת: אורי מאיר</p>
+                    <a href="https://bookpod.co.il/book/%D7%94%D7%99%D7%A0%D7%91%D7%95%D7%98-%D7%94%D7%A0%D7%93%D7%99%D7%91-17755" target="_blank" class="inline-block bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-2 rounded-lg text-sm transition">
+                        לרכישה בבוקפוד
+                    </a>
+                </div>
+            </div>
+            <hr class="border-slate-100 my-4">
+            <div class="text-slate-700 text-sm sm:text-base leading-relaxed space-y-4 whitespace-pre-line">
+אבא אמר שהינבוט הוא מין פולש.
+אמא אמרה שהשרף של הינבוט נושר על המכוניות בחנייה, וקשה מאוד לנקות אותו.
+אבל הילד חושב אחרת מן ההורים שלו.
+
+סיפור מרגש על ידידות בין עץ וילד בגינה הקהילתית של מדרשת בן גוריון.
+
+על המחבר:
+אורי מאיר נולד בחיפה בשנת 1970. הוא מלמד מחוננים ומצטיינים בכרמיאל ובשלומי. קובץ הסיפורים שלו "כתר מלכות" והספר "תמונות באר שבעיות" בעריכתו ראו גם הם אור בהוצאת "רסיס נהרה". הוא נשוי ליעל, ואב לארבעה ילדים.
+            </div>
+        </div>
+    </div>
+
+    <!-- מודאל חידת אבן השתייה -->
+    <div id="modal-even" class="modal" onclick="closeModal('modal-even')">
+        <div class="bg-white rounded-2xl max-w-2xl w-full mx-4 max-h-[85vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl" onclick="event.stopPropagation()">
+            <button onclick="closeModal('modal-even')" class="absolute top-4 left-4 text-slate-400 hover:text-slate-600 text-2xl font-bold">&times;</button>
+            <div class="flex flex-col sm:flex-row gap-6 mb-6">
+                <img src="even-hashtiya-cover.jpg" alt="כריכת חידת אבן השתייה" onerror="this.src='https://placehold.co/150x200/e0f2fe/0369a1?text=חידת+אבן+השתייה'" class="w-32 h-auto object-cover rounded-lg shadow-md mx-auto sm:mx-0">
+                <div>
+                    <span class="text-xs font-bold text-sky-600 uppercase">הרפתקה ומתח</span>
+                    <h3 class="text-2xl font-black text-slate-900 mt-1 mb-1">חידת אבן השתייה</h3>
+                    <p class="text-slate-600 font-bold mb-3">מאת: אורי מאיר</p>
+                    <a href="https://bookpod.co.il/book/%D7%97%D7%99%D7%93%D7%AA-%D7%90%D7%91%D7%9F-%D7%94%D7%A9%D7%AA%D7%99%D7%99%D7%94-17687" target="_blank" class="inline-block bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-2 rounded-lg text-sm transition">
+                        לרכישה בבוקפוד
+                    </a>
+                </div>
+            </div>
+            <hr class="border-slate-100 my-4">
+            <div class="text-slate-700 text-sm sm:text-base leading-relaxed space-y-4 whitespace-pre-line">
+"אתה חש את זה? את הכוח?" שאל הטיפוס האפל, ולרגע נראה כי הוא מנסה להזדקף, אך אחרי שנייה נוספת התכופף שוב כאילו משא השנים הארוכות מושך אותו אט אט אל מעבה האדמה.
+
+רמליהו זקף את עצמו ואמר: "אתה רואה, אתה לא תתחרט על כך שאתה עושה אתי עסקים. אני אעזור לך, ואתה תעזור לי. אתה מכיר את הביטוי שלנו, 'יד רוחצת יד'."
+
+"אין לי ספק," אמר האיש האפל, מרסס את מילותיו כלחישת נחש, "אין לי ספק שאתה מן הכוהנים המקפידים היטב על רחצה."
+
+על המחבר:
+אורי מאיר נולד בחיפה בשנת 1970. הוא מורה למתמטיקה בתיכון 'השלום' במצפה רמון. קובץ הסיפורים שלו "כתר מלכות" והספר "תמונות באר שבעיות" בעריכתו ראו גם הם אור בהוצאת "רסיס נהרה". הוא נשוי ליעל, ואב לארבעה ילדים.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const activeModal = document.querySelector('.modal.active');
+                if (activeModal) {
+                    closeModal(activeModal.id);
+                }
+            }
+        });
+
+        // שליחת טופס רשימת התפוצה דרך Formspree בלי לעזוב את העמוד
+        const form = document.getElementById('newsletter-form');
+        const status = document.getElementById('newsletter-status');
+        if (form) {
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                status.classList.remove('hidden', 'text-emerald-700', 'text-rose-600');
+                status.textContent = 'שולח...';
+                try {
+                    const response = await fetch(form.action, {
+                        method: 'POST',
+                        body: new FormData(form),
+                        headers: { 'Accept': 'application/json' }
+                    });
+                    if (response.ok) {
+                        status.classList.add('text-emerald-700');
+                        status.textContent = 'תודה! הצטרפת בהצלחה לרשימת התפוצה של רסיס נהרה.';
+                        form.reset();
+                    } else {
+                        status.classList.add('text-rose-600');
+                        status.textContent = 'אופס, הייתה בעיה בשליחה. נסו שוב בעוד רגע.';
+                    }
+                } catch (err) {
+                    status.classList.add('text-rose-600');
+                    status.textContent = 'אופס, לא הצלחנו להתחבר כרגע. נסו שוב בעוד רגע.';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
